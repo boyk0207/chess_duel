@@ -135,10 +135,11 @@ func _apply_stage(i: int) -> void:
 	var gb: Color = st["sky_top"]
 	sky_mat.ground_bottom_color = gb.darkened(0.3)
 	env.ambient_light_color = st["ambient"]
+	env.ambient_light_energy = float(st.get("ambient_e", 1.0))
 	sun.light_color = st["sun"]
 	sun.light_energy = float(st["sun_e"])
 	for light in royal_lights:
-		light.light_energy = 0.45 + 0.12 * float(st["sun_e"])
+		light.light_energy = float(st.get("accent_e", 0.45 + 0.12 * float(st["sun_e"])))
 	bv.apply_stage(st)
 	_build_scenery(st)
 	if stage_label != null:
@@ -152,7 +153,7 @@ func _build_scenery(st: Dictionary) -> void:
 	rng.seed = 1234 + stage_idx
 	var cc: Color = st["cloud"]
 	var cmat := StandardMaterial3D.new()
-	cmat.albedo_color = Color(cc.r, cc.g, cc.b, 0.85)
+	cmat.albedo_color = Color(cc.r, cc.g, cc.b, float(st.get("cloud_a", 0.85)))
 	cmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	cmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	for i in 16:

@@ -226,6 +226,7 @@ func _build_world(stage: Dictionary) -> void:
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-50, 90, 0)
 	sun.light_color = stage.get("sun", Color(1, 1, 1))
+	sun.light_energy = float(stage.get("sun_e", 1.0))
 	add_child(sun)
 	cam = Camera3D.new()
 	cam.fov = 32.0

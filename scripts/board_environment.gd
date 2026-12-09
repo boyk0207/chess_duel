@@ -9,6 +9,7 @@ const FloatingAssets = preload("res://scripts/floating_asset_library.gd")
 @export_range(0, 4) var preview_stage := 0
 var generated: Node3D
 var materials: Dictionary = {}
+var glow_energy := 2.0
 
 func _ready() -> void:
 	build(preview_stage)
@@ -18,12 +19,12 @@ func _material(color: Color, glowing: bool = false) -> StandardMaterial3D:
 	if materials.has(key): return materials[key]
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = color
-	mat.roughness = 0.70 if not glowing else 0.26
-	mat.metallic = 0.12 if not glowing else 0.35
+	mat.roughness = 0.70 if not glowing else (0.62 if glow_energy < 1.0 else 0.26)
+	mat.metallic = 0.12 if not glowing else (0.10 if glow_energy < 1.0 else 0.35)
 	if glowing:
 		mat.emission_enabled = true
 		mat.emission = color
-		mat.emission_energy_multiplier = 2.0
+		mat.emission_energy_multiplier = glow_energy
 	if color.a < 1.0:
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -130,11 +131,12 @@ func _royal_standard(parent: Node3D, white: bool) -> void:
 func build(stage_index: int) -> void:
 	if generated != null:
 		generated.queue_free()
+	var stage: Dictionary = Data.STAGES[clampi(stage_index, 0, Data.STAGES.size() - 1)]
+	glow_energy = float(stage.get("glow_e", 2.0))
 	materials.clear()
 	generated = Node3D.new()
 	generated.name = "GeneratedProps"
 	add_child(generated)
-	var stage: Dictionary = Data.STAGES[clampi(stage_index, 0, Data.STAGES.size() - 1)]
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 46021 + stage_index * 131
 	for index in 10:

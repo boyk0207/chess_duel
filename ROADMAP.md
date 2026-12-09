@@ -48,6 +48,8 @@
 
 **Map 01 — Floating Island:** үндсэн 3D map ба таван арал, нурдаг гүүр, салхи, аянга, Power Shard, хөдөлгөөнт тавцангийн код, өвөрмөц хоёр давхаргат BGM байгаа. Хэрэглэгчийн өгсөн stylized nature FBX-ийн мод/хад/цэцэг, Issum-ийн palette texture-тай жижиг цамхаг board stage 0 ба 3D duel-ийн чимэглэлд нэмсэн; source/credit `docs/FLOATING_ISLAND_ASSETS.md`-д бий. График чанар, FPS, бүх hazard-ийн интерактив QA болон хөгжим/ambience-ийн нарийвчилсан сонсгол хүлээгдэж байна. Одоогоор `Duel3D` зөвхөн AI + Floating Island үед сонгогдоно; бусад stage `Duel` ашигладаг. Хэрэглэгч map-уудыг нэг нэгээр нь шинэчлэх хүсэлттэй; дараагийн map-ийн asset pass эхлээгүй.
 
+**Sanctuary гэрлийн засвар (2026-12-09):** хэт цайвар sky/board, хүчтэй ambient/sun болон гэрэлтдэг арлын чимэглэлийг намдааж, матт sage/stone өнгө рүү шилжүүлсэн. Stage 3 runtime утга, арлын хүрээ ба F5 headless PASS; дэлгэц дээр харах график QA хүлээгдэж байна. Энэ нь Hell Gate зэрэг дараагийн map phase-ийг эхлүүлээгүй.
+
 ### Phase 4 — Chess Board Overhaul · 10/10 · **КОД/АВТОМАТ ШАЛГАЛТ ХИЙСЭН; ГРАФИК QA ҮЛДСЭН**
 
 - [x] Шатрын хөлгийн шинэ 3D frame, trim, crest, corner tower, kingdom terrace; structural smoke PASS, график QA үлдсэн.

@@ -155,6 +155,7 @@ func apply_stage(st: Dictionary) -> void:
 		_frame.albedo_color = st["frame"]
 		_trim.albedo_color = st["frame"].lightened(0.24)
 		_trim.emission = st["frame"].lightened(0.12)
+		_trim.emission_energy_multiplier = float(st.get("trim_e", 1.4))
 
 func highlight(p: Vector2i, col: Color) -> void:
 	var m := StandardMaterial3D.new()
