@@ -7,7 +7,7 @@
 | Floating Island | Imported stylized мод/хад/цэцэг, Issum palette-тай жижиг цамхаг, чулуун нуман хаалга, усан хүрхрээ, cyan туг |
 | Hell Gate | Базальт, лаавын агааржуулалт ба улбар гэрэл |
 | Dark Desert | Элсэн чулуун үлдэгдэл, обелиск, сүмийн элемент |
-| Sanctuary | Цайвар багана, ногоон мод, хүрхрээ |
+| Sanctuary | Матт чулуун багана, ногоон мод, гурван зөөлөн хүрхрээ, хоёр тугтай shrine |
 | Frozen Peak | Мөсөн талст ба хөх гэрэл |
 
 Хоёр хаант улсын cyan/red туг нь бүх stage-д харагдана. Өнгө нь `scripts/data.gd`-ийн тухайн stage palette-тай холбогддог. Scene-ийн чимэглэл нь Hell Gate/Frozen Peak/Dark Desert/Sanctuary тулааны map механик хийгдсэн гэсэн үг биш.

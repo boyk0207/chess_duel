@@ -34,6 +34,19 @@ func run_checks() -> void:
 		if stage == 0:
 			check(environment.find_children("CapitalIsleTower", "Node3D", true, false).size() == 2, "Floating Island board has two Issum-palette town towers")
 			check(environment.find_children("Nature_*", "MeshInstance3D", true, false).size() >= 20, "Floating Island board uses imported nature meshes")
+		if stage == 3:
+			var shrine_count := 0
+			var flower_clear := true
+			var falls_align := true
+			for island in islands.get_children():
+				for part in island.get_children():
+					if String(part.name) == "ShrineStandard": shrine_count += 1
+					if String(part.name).begins_with("WildFlower_"):
+						if Vector2(part.position.x, part.position.z).length() > float(island.get_meta("footprint_radius")) - 0.16: flower_clear = false
+					if String(part.name) == "Foam" and absf(part.position.y + 2.97) > 0.01: falls_align = false
+			check(shrine_count == 2 and environment.find_children("KingdomBanner", "MeshInstance3D", true, false).size() == 2, "Sanctuary standards have dedicated shrine islands")
+			check(flower_clear, "Sanctuary flowers stay inside island edges")
+			check(falls_align and environment.find_children("Waterfall", "MeshInstance3D", true, false).size() == 3, "Sanctuary waterfalls meet the rock base")
 		environment.queue_free()
 		await process_frame
 	var game: Variant = load("res://scenes/main.tscn").instantiate()

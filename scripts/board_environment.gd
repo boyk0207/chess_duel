@@ -89,10 +89,33 @@ func _tree(parent: Node3D, leaf: Color, flower: Color, rng: RandomNumberGenerato
 	for level in 3:
 		var width := 1.22 - float(level) * 0.25
 		_taper(parent, "VoxelCrown_%d" % level, Vector3(0, 1.55 + float(level) * 0.70, 0), 1.15, width, 0.08, leaf.lightened(float(level) * 0.06), false, 6)
-	for i in 5:
-		var x := rng.randf_range(-1.4, 1.4)
-		var z := rng.randf_range(-1.4, 1.4)
-		_box(parent, "WildFlower_%d" % i, Vector3(x, 0.07, z), Vector3(0.13, 0.13, 0.13), flower, true)
+	for i in 7:
+		var angle := TAU * float(i) / 7.0 + rng.randf_range(-0.12, 0.12)
+		var radius := rng.randf_range(0.90, 1.25)
+		var position := Vector3(cos(angle) * radius, 0.01, sin(angle) * radius)
+		_box(parent, "FlowerStem_%d" % i, position + Vector3.UP * 0.11, Vector3(0.055, 0.22, 0.055), leaf.darkened(0.2))
+		_box(parent, "WildFlower_%d" % i, position + Vector3.UP * 0.24, Vector3(0.16, 0.16, 0.16), flower, true)
+
+func _sanctuary_shrine(parent: Node3D, stone: Color, white: bool) -> void:
+	_box(parent, "ShrineStep", Vector3(0, 0.02, 0.50), Vector3(2.65, 0.16, 1.65), stone.darkened(0.14))
+	_box(parent, "ShrineAltar", Vector3(0, 0.40, 0.68), Vector3(0.95, 0.62, 0.70), stone)
+	_box(parent, "ShrineInlay", Vector3(0, 0.73, 0.68), Vector3(0.50, 0.035, 0.37), Color(0.68, 0.71, 0.57), true)
+	for side in [-1.0, 1.0]:
+		_column(parent, side * 1.10, 0.42, 0.90, stone, Color(0.68, 0.71, 0.57))
+	var standard := Node3D.new()
+	standard.name = "ShrineStandard"
+	standard.position = Vector3(-0.42, 0, -0.77)
+	parent.add_child(standard)
+	_royal_standard(standard, white)
+
+func _sanctuary_waterfall(parent: Node3D, radius: float) -> void:
+	var lip_z := radius * 0.83
+	var water := Color(0.50, 0.72, 0.74, 0.72)
+	_box(parent, "WaterChannel", Vector3(0, -0.15, lip_z - 0.42), Vector3(0.52, 0.04, 0.87), water)
+	_box(parent, "Waterfall", Vector3(0, -1.56, lip_z), Vector3(0.58, 2.78, 0.08), water)
+	_box(parent, "Foam", Vector3(0, -2.97, lip_z), Vector3(0.88, 0.13, 0.36), Color(0.64, 0.77, 0.75, 0.66))
+	for side in [-1.0, 1.0]:
+		_box(parent, "WaterBank", Vector3(side * 0.34, -0.09, lip_z - 0.44), Vector3(0.15, 0.13, 0.86), Color(0.47, 0.51, 0.48))
 
 func _crystals(parent: Node3D, base: Color, tip: Color) -> void:
 	for i in 5:
@@ -140,7 +163,8 @@ func build(stage_index: int) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 46021 + stage_index * 131
 	for index in 10:
-		var island := _island(generated, index, rng.randf_range(1.65, 2.15), stage, rng)
+		var radius := rng.randf_range(1.65, 2.15)
+		var island := _island(generated, index, radius, stage, rng)
 		match stage_index:
 			0:
 				if index in [0, 6]:
@@ -157,10 +181,11 @@ func build(stage_index: int) -> void:
 			2:
 				_desert_relic(island, index)
 			3:
-				if index % 2 == 0: _arch(island, Color(0.90, 0.87, 0.78), Color(0.90, 0.80, 0.45))
-				else: _tree(island, Color(0.43, 0.67, 0.43), Color(1.0, 0.80, 0.88), rng)
-				if index % 4 == 0: _waterfall(island, Color(0.65, 0.94, 1.0))
+				if index in [2, 7]: _sanctuary_shrine(island, Color(0.56, 0.58, 0.53), index == 2)
+				elif index % 2 == 0: _arch(island, Color(0.57, 0.61, 0.56), Color(0.68, 0.71, 0.57))
+				else: _tree(island, Color(0.36, 0.54, 0.40), Color(0.76, 0.65, 0.67), rng)
+				if index % 4 == 0: _sanctuary_waterfall(island, radius)
 			4:
 				_crystals(island, Color(0.46, 0.73, 0.93), Color(0.83, 0.98, 1.0))
-		if index == 2 or index == 7:
+		if stage_index != 3 and (index == 2 or index == 7):
 			_royal_standard(island, index == 2)
