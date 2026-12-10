@@ -141,9 +141,21 @@ func _desert_relic(parent: Node3D, index: int) -> void:
 		_taper(parent, "Obelisk", Vector3(0, 1.55, 0), 3.0, 0.57, 0.035, sandstone.lightened(0.12), false, 4)
 		_halo(parent, Vector3(0, 0.08, 0), 1.35, Color(0.98, 0.72, 0.31))
 
-func _waterfall(parent: Node3D, color: Color) -> void:
-	_box(parent, "Waterfall", Vector3(0, -2.25, 1.30), Vector3(0.75, 3.75, 0.10), Color(color.r, color.g, color.b, 0.70), true)
-	_box(parent, "Foam", Vector3(0, -4.1, 1.3), Vector3(1.5, 0.18, 0.4), Color(0.78, 0.98, 1.0, 0.78), true)
+func _waterfall(parent: Node3D, color: Color, radius: float) -> void:
+	var lip_z := radius * 0.83
+	var water := Color(color.r, color.g, color.b, 0.72)
+	_box(parent, "WaterChannel", Vector3(0, -0.15, lip_z - 0.40), Vector3(0.55, 0.04, 0.82), water)
+	_box(parent, "Waterfall", Vector3(0, -1.56, lip_z), Vector3(0.62, 2.78, 0.08), water)
+	_box(parent, "Foam", Vector3(0, -2.97, lip_z), Vector3(0.92, 0.13, 0.38), Color(0.75, 0.91, 0.95, 0.68))
+
+func _floating_watchpost(parent: Node3D, white: bool) -> void:
+	_box(parent, "WatchpostBase", Vector3(0, -0.04, 0), Vector3(1.60, 0.20, 1.60), Color(0.56, 0.56, 0.50))
+	_box(parent, "WatchpostStep", Vector3(0, 0.09, 0.48), Vector3(1.25, 0.12, 0.55), Color(0.68, 0.66, 0.57))
+	var standard := Node3D.new()
+	standard.name = "WatchpostStandard"
+	standard.position = Vector3(-0.44, 0, -0.28)
+	parent.add_child(standard)
+	_royal_standard(standard, white)
 
 func _royal_standard(parent: Node3D, white: bool) -> void:
 	var color := Color(0.30, 0.83, 1.0) if white else Color(1.0, 0.34, 0.25)
@@ -167,7 +179,9 @@ func build(stage_index: int) -> void:
 		var island := _island(generated, index, radius, stage, rng)
 		match stage_index:
 			0:
-				if index in [0, 6]:
+				if index in [2, 7]:
+					_floating_watchpost(island, index == 2)
+				elif index in [0, 6]:
 					FloatingAssets.town_tower(island, Vector3(0, -0.16, 0), 2.3)
 				elif index % 3 == 0:
 					_arch(island, Color(0.66, 0.65, 0.61), Color(0.44, 0.90, 1.0))
@@ -175,7 +189,7 @@ func build(stage_index: int) -> void:
 					FloatingAssets.nature_prop(island, "TreeRC1" if index % 2 == 0 else "TreeR1", Vector3(0, -0.16, 0), 2.0, float(index) * 0.7)
 				FloatingAssets.nature_prop(island, "RG1", Vector3(1.05, -0.16, -0.6), 0.48)
 				FloatingAssets.nature_prop(island, "FlowerY1" if index % 2 == 0 else "FlowerB1", Vector3(-1.05, -0.16, 0.6), 0.30)
-				if index % 4 == 0: _waterfall(island, Color(0.35, 0.80, 1.0))
+				if index % 4 == 0: _waterfall(island, Color(0.35, 0.80, 1.0), radius)
 			1:
 				_lava_vent(island)
 			2:
@@ -187,5 +201,5 @@ func build(stage_index: int) -> void:
 				if index % 4 == 0: _sanctuary_waterfall(island, radius)
 			4:
 				_crystals(island, Color(0.46, 0.73, 0.93), Color(0.83, 0.98, 1.0))
-		if stage_index != 3 and (index == 2 or index == 7):
+		if stage_index not in [0, 3] and (index == 2 or index == 7):
 			_royal_standard(island, index == 2)

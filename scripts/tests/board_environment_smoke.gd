@@ -34,6 +34,11 @@ func run_checks() -> void:
 		if stage == 0:
 			check(environment.find_children("CapitalIsleTower", "Node3D", true, false).size() == 2, "Floating Island board has two Issum-palette town towers")
 			check(environment.find_children("Nature_*", "MeshInstance3D", true, false).size() >= 20, "Floating Island board uses imported nature meshes")
+			check(environment.find_children("WatchpostStandard", "Node3D", true, false).size() == 2, "Floating Island flags have dedicated watchposts")
+			var floating_falls_ok := true
+			for foam in environment.find_children("Foam", "MeshInstance3D", true, false):
+				if absf(foam.position.y + 2.97) > 0.01: floating_falls_ok = false
+			check(floating_falls_ok and environment.find_children("Waterfall", "MeshInstance3D", true, false).size() == 3, "Floating Island waterfalls meet island bases")
 		if stage == 3:
 			var shrine_count := 0
 			var flower_clear := true
@@ -58,6 +63,10 @@ func run_checks() -> void:
 			found = true
 			board_surrounds = child
 	check(found, "F5 scenery includes new environment scene")
+	var distant_decorated := 0
+	for child in game.scenery.get_children():
+		if String(child.name).begins_with("DistantIsland_") and child.get_child_count() > 2: distant_decorated += 1
+	check(distant_decorated == 7, "Floating Island distant islands have decorative props")
 	root.size = Vector2i(1280, 720)
 	game.mode = "board"
 	game._process(1.0)

@@ -9,6 +9,7 @@ const BoardScript = preload("res://scripts/board_visual.gd")
 const BoardScene = preload("res://scenes/board_visual.tscn")
 const CaptureIntroScene = preload("res://scenes/capture_intro.tscn")
 const ChessRules = preload("res://scripts/chess_rules.gd")
+const FloatingAssets = preload("res://scripts/floating_asset_library.gd")
 
 const CAM_OFFSET := Vector3(0, 7.5, 6.4)
 
@@ -178,6 +179,7 @@ func _build_scenery(st: Dictionary) -> void:
 		var rad := rng.randf_range(24.0, 40.0)
 		var r := rng.randf_range(2.5, 5.0)
 		var isl := Node3D.new()
+		isl.name = "DistantIsland_%02d" % i
 		isl.position = Vector3(sin(ang) * rad, rng.randf_range(-5.0, 3.0), cos(ang) * rad)
 		scenery.add_child(isl)
 		var rock := MeshInstance3D.new()
@@ -197,6 +199,14 @@ func _build_scenery(st: Dictionary) -> void:
 		gr.mesh = gm
 		gr.material_override = _mat(st["grass"])
 		isl.add_child(gr)
+		if stage_idx == 0:
+			if i % 3 == 0:
+				FloatingAssets.nature_prop(isl, "TreeRC1", Vector3(0, 0.18, 0), 2.2, float(i))
+			elif i % 3 == 1:
+				FloatingAssets.town_tower(isl, Vector3(0, 0.18, 0), 1.9)
+			else:
+				FloatingAssets.nature_prop(isl, "RG1", Vector3(-0.8, 0.18, 0.2), 1.05)
+				FloatingAssets.nature_prop(isl, "TreeR1", Vector3(0.8, 0.18, -0.3), 1.7, float(i))
 	if stage_idx == 0:
 		_build_sky_kingdom_details()
 	if bool(st["lava"]):
