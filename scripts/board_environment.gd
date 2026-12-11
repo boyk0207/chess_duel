@@ -186,7 +186,7 @@ func build(stage_index: int) -> void:
 				elif index % 3 == 0:
 					_arch(island, Color(0.66, 0.65, 0.61), Color(0.44, 0.90, 1.0))
 				else:
-					FloatingAssets.nature_prop(island, "TreeRC1" if index % 2 == 0 else "TreeR1", Vector3(0, -0.16, 0), 2.0, float(index) * 0.7)
+					FloatingAssets.tree_prop(island, Vector3(0, -0.18, 0), 2.0, float(index) * 0.7)
 				FloatingAssets.nature_prop(island, "RG1", Vector3(1.05, -0.16, -0.6), 0.48)
 				FloatingAssets.nature_prop(island, "FlowerY1" if index % 2 == 0 else "FlowerB1", Vector3(-1.05, -0.16, 0.6), 0.30)
 				if index % 4 == 0: _waterfall(island, Color(0.35, 0.80, 1.0), radius)

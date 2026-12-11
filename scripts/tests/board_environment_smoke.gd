@@ -14,7 +14,7 @@ func check(ok: bool, label: String) -> void:
 
 func run_checks() -> void:
 	var scene: PackedScene = load("res://scenes/board_environment.tscn")
-	var expected := ["Nature_Tree", "MagmaCore", "Obelisk", "WildFlower", "Crystal_"]
+	var expected := ["FloatingTree", "MagmaCore", "Obelisk", "WildFlower", "Crystal_"]
 	for stage in 5:
 		var environment: Variant = scene.instantiate()
 		environment.preview_stage = stage
@@ -34,6 +34,12 @@ func run_checks() -> void:
 		if stage == 0:
 			check(environment.find_children("CapitalIsleTower", "Node3D", true, false).size() == 2, "Floating Island board has two Issum-palette town towers")
 			check(environment.find_children("Nature_*", "MeshInstance3D", true, false).size() >= 20, "Floating Island board uses imported nature meshes")
+			var trees: Array[Node] = environment.find_children("FloatingTree", "Node3D", true, false)
+			var rooted: bool = trees.size() == 4
+			for tree in trees:
+				var trunk: MeshInstance3D = tree.get_node("Trunk")
+				rooted = rooted and is_zero_approx(trunk.position.y - (trunk.mesh as BoxMesh).size.y * 0.5) and tree.find_children("Crown_*", "MeshInstance3D", true, false).size() == 5
+			check(rooted, "Floating Island trees have connected trunks and canopies rooted on the islands")
 			check(environment.find_children("WatchpostStandard", "Node3D", true, false).size() == 2, "Floating Island flags have dedicated watchposts")
 			var floating_falls_ok := true
 			for foam in environment.find_children("Foam", "MeshInstance3D", true, false):

@@ -40,9 +40,9 @@ func run_checks() -> void:
 	var visuals: Node3D = FloatingVisuals.new()
 	root.add_child(visuals)
 	visuals.build_backdrop()
-	var imported_trees := visuals.find_children("Nature_TreeR1", "MeshInstance3D", true, false)
+	var island_trees := visuals.find_children("FloatingTree", "Node3D", true, false)
 	var town_towers := visuals.find_children("CapitalIsleTower", "Node3D", true, false)
-	check(imported_trees.size() == 4 and town_towers.size() == 2, "3D duel backdrop has nature trees and distant town towers")
+	check(island_trees.size() == 4 and town_towers.size() == 2, "3D duel backdrop has rooted trees and distant town towers")
 	var duel = load("res://scripts/duel_3d.gd").new()
 	root.add_child(duel)
 	duel.setup("P", "K", true, Data.STAGES[0])
@@ -53,7 +53,7 @@ func run_checks() -> void:
 	var visible_imports := 0
 	for part in arena_imports:
 		if duel.camera.is_position_in_frustum(part.global_position): visible_imports += 1
-	check(arena_imports.size() >= 16 and duel.arena_parts.size() == 4 and duel.bridges.size() == 4, "3D combat retains four islands and bridges while adding visual-only imports")
+	check(arena_imports.size() >= 9 and duel.find_children("FloatingTree", "Node3D", true, false).size() >= 8 and duel.arena_parts.size() == 4 and duel.bridges.size() == 4, "3D combat retains four islands and bridges with rooted trees and visual-only imports")
 	check(visible_imports > 0, "imported assets enter the 3D combat camera frustum")
 	duel.queue_free()
 	staging.queue_free()

@@ -47,6 +47,43 @@ static func _box(parent: Node3D, name: String, size: Vector3, place: Vector3, ma
 	part.position = place
 	parent.add_child(part)
 
+static func tree_prop(parent: Node3D, ground: Vector3, height: float, angle: float = 0.0) -> Node3D:
+	## A rooted tree silhouette for the small islands. Some imported tree meshes
+	## contain separated branch clusters and a cyan canopy in this palette.
+	var tree := Node3D.new()
+	tree.name = "FloatingTree"
+	tree.position = ground
+	tree.rotation.y = angle
+	tree.scale = Vector3.ONE * (height / 2.2)
+	parent.add_child(tree)
+	var bark := _color(Color("70513a"))
+	var leaf_dark := _color(Color("41734a"))
+	var leaf_light := _color(Color("65945a"))
+	_box(tree, "Trunk", Vector3(0.25, 1.38, 0.25), Vector3(0, 0.69, 0), bark)
+	for side in [-1.0, 1.0]:
+		var branch := MeshInstance3D.new()
+		branch.name = "Branch"
+		var branch_mesh := BoxMesh.new()
+		branch_mesh.size = Vector3(0.14, 0.78, 0.14)
+		branch.mesh = branch_mesh
+		branch.material_override = bark
+		branch.position = Vector3(side * 0.30, 1.37, 0)
+		branch.rotation.z = -side * 0.65
+		tree.add_child(branch)
+	var crown := SphereMesh.new()
+	crown.radius = 0.49
+	crown.height = 0.98
+	crown.radial_segments = 8
+	crown.rings = 4
+	for i in 5:
+		var leaf := MeshInstance3D.new()
+		leaf.name = "Crown_%d" % i
+		leaf.mesh = crown
+		leaf.material_override = leaf_light if i % 2 == 0 else leaf_dark
+		leaf.position = [Vector3(0, 1.74, 0), Vector3(-0.48, 1.67, 0), Vector3(0.48, 1.67, 0), Vector3(0, 1.72, -0.42), Vector3(0, 1.72, 0.42)][i]
+		tree.add_child(leaf)
+	return tree
+
 static func town_tower(parent: Node3D, ground: Vector3, height: float = 2.4) -> Node3D:
 	## A small original silhouette using the supplied Issum window palette, placed outside play lanes.
 	var town := Node3D.new()

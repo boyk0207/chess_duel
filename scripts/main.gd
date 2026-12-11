@@ -201,12 +201,12 @@ func _build_scenery(st: Dictionary) -> void:
 		isl.add_child(gr)
 		if stage_idx == 0:
 			if i % 3 == 0:
-				FloatingAssets.nature_prop(isl, "TreeRC1", Vector3(0, 0.18, 0), 2.2, float(i))
+				FloatingAssets.tree_prop(isl, Vector3(0, 0.18, 0), 2.2, float(i))
 			elif i % 3 == 1:
 				FloatingAssets.town_tower(isl, Vector3(0, 0.18, 0), 1.9)
 			else:
 				FloatingAssets.nature_prop(isl, "RG1", Vector3(-0.8, 0.18, 0.2), 1.05)
-				FloatingAssets.nature_prop(isl, "TreeR1", Vector3(0.8, 0.18, -0.3), 1.7, float(i))
+				FloatingAssets.tree_prop(isl, Vector3(0.8, 0.18, -0.3), 1.7, float(i))
 	if stage_idx == 0:
 		_build_sky_kingdom_details()
 	if bool(st["lava"]):

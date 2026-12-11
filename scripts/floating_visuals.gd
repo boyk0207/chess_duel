@@ -103,7 +103,7 @@ func decorate_satellite(parent: Node3D, index: int) -> void:
 		prop(Grass if i % 2 == 0 else Bush,parent,p,0.85,true)
 	prop(Rock,parent,Vector3(-2.6,0.4,-2.6),0.95)
 	var tree_corner := Vector3(-3.0, 0.4, 3.0) if index == 3 else Vector3(3.0, 0.4, -3.0)
-	FloatingAssets.nature_prop(parent, "TreeRC1" if index % 2 == 0 else "TreeR1", tree_corner, 2.1, float(index) * 0.8)
+	FloatingAssets.tree_prop(parent, tree_corner, 2.1, float(index) * 0.8)
 	FloatingAssets.nature_prop(parent, "RG1", Vector3(-3.0, 0.4, -3.0), 0.65)
 	FloatingAssets.nature_prop(parent, "FlowerY1" if index % 2 == 0 else "FlowerB1", Vector3(2.6, 0.4, 2.9), 0.36)
 
@@ -183,7 +183,7 @@ func build_backdrop() -> void:
 			# Distant islands only: falls cannot obscure or change playable paths.
 			waterfall(island,Vector3(0,-0.3,9.0*scale_v),0.0,1.1,9.0)
 			waterfall(island,Vector3(9.0*scale_v,-0.3,0),PI/2,0.8,7.5)
-			FloatingAssets.nature_prop(island, "TreeR1", Vector3(-1.6, 0.35, 0.4), 2.8)
+			FloatingAssets.tree_prop(island, Vector3(-1.6, 0.35, 0.4), 2.8)
 		elif i in [1, 5]:
 			FloatingAssets.town_tower(island, Vector3(0, 0.35, 0), 3.2)
 
